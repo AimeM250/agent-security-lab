@@ -1,0 +1,8 @@
+langchain-core
+langchain-anthropic
+langgraph
+python-dotenv
+pytest
+# For basic utilities
+pandas
+pytest-asyncio

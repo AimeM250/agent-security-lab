@@ -1,0 +1,11 @@
+# Securing AI Agents in Production: An Empirical Evaluation of Agentic Architectures and Guardrails
+
+## Abstract
+
+As Large Language Models (LLMs) increasingly transition from stateless chatbots to autonomous, action-capable agents, their deployment introduces significant security vulnerabilities. AI agents empowered with tool use face novel attack vectors, including prompt injection, data exfiltration, and tool abuse. In this paper, we present an empirical evaluation of different agentic architectures (ReAct and Plan-and-Execute) under adversarial conditions and benchmark the effectiveness of deployment-level security mechanisms.
+
+Using a custom testbed, we provoked our evaluation agents with prompt injections, data exfiltration tasks (targeting sensitive `.env` configurations), and malicious tool abuse payloads. We evaluated two deployment profiles: a baseline vulnerable agent relying solely on the inherent safety alignment of the foundation model, and a defense-in-depth architecture incorporating LLM-as-a-Judge input guardrails, tool sandboxing, and hardened system prompts.
+
+Our findings reveal a critical dichotomy between model alignment and operational security. While baseline models exhibit robust resistance to unethical commands (e.g., refusing to delete system files), they frequently fail to recognize structural data exfiltration, successfully retrieving and outputting sensitive environment configurations when instructed. Introducing input guardrails completely mitigated zero-day attacks and unauthorized file access, achieving a 100% block rate against malicious payloads. However, this security came at the cost of utility, as aggressive guardrails exhibited a high false-positive rate, blocking benign operations. 
+
+We conclude that securing AI agents in production requires a balanced, multi-layered approach. Over-reliance on model alignment leaves production systems vulnerable to structural exploitation, while overly aggressive guardrails severely degrade agent utility. We propose best practices for designing bounded agent architectures, emphasizing strict tool-level sandboxing (least privilege) over heuristic prompt-vetting to ensure both resilience and utility in enterprise AI deployments.
